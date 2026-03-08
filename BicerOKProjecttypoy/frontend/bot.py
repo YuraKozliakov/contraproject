@@ -58,6 +58,8 @@ def callback_worker(call):
     elif call.data == 'variants':
         df = pd.read_csv('products.csv')
         datas = df.values
+        if datas == [] or datas == [[]]:
+            bot.send_message(call.message.chat.id, '❗Пока нет доступных товаров')
         
         for i in datas:
             print(datas)
@@ -67,8 +69,7 @@ def callback_worker(call):
                 markup.add(item)
                 bot.send_photo(call.message.chat.id, photo, f"{i[1]} \n{i[2]} \nЦена: {i[3]}", reply_markup=markup)
             print(i[0], i[1], i[2], i[3])
-        if datas == []:
-            bot.send_message(call.message.chat.id, '❗Пока нет доступных товаров')
+        
     elif call.data == 'delete_product':
         df = pd.read_csv('products.csv')
         datas = df.values
