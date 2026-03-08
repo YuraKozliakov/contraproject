@@ -106,9 +106,9 @@ async def upload_photo(
     
     # Сразу записываем в CSV
     df = pd.read_csv('frontend/products.csv')
-    # Добавляем новую строку: фото, имя, описание, цена
-    new_row = {'id': get_next_id(), "name": name, "desc": desc, "price": price, "photo": f"/home/superrp/projects/BicerOK/BicerOKPtojecttypoy/frontend/src/assets/{file.filename}"}
+    # Добавляем новую строку: фото, имя, описание, цена                                     # 
+    new_row = {'id': get_next_id(), "name": name, "desc": desc, "price": price, "photo": f"/home/superrp/projects/BicerOK/BicerOKProjecttypoy/frontend/src/assets/{file.filename}"}
     df = pd.concat([df, pd.DataFrame([new_row])])
     df.to_csv('frontend/products.csv', index=False)
         
-    return {"status": "success", "photo_url": f"/home/superrp/projects/BicerOK/BicerOKPtojecttypoy/frontend/src/assets/{file.filename}"}
+    return {"status": "success", "photo_url": f"/home/superrp/projects/BicerOK/BicerOKProjecttypoy/frontend/src/assets/{file.filename}"}
