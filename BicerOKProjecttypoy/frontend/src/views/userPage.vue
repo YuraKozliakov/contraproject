@@ -28,7 +28,7 @@ let list = ref([])
 let text = ref('')
 
 const loadProducts = async () => {
-    const response = await fetch('http://127.0.0.1:8000/get_products')
+    const response = await fetch('/api/get_products')
     const data = await response.json()
     if (data.length > 0) {
         list.value = data

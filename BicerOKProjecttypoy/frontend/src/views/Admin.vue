@@ -24,7 +24,7 @@ let login = ref('')
 let text = ref('')
 
 async function loginuser() {
-    const response = await fetch('http://127.0.0.1:8000/admin', {
+    const response = await fetch('/api/admin', {
         method: 'POST', // Теперь это POST
         headers: {
             'Content-Type': 'application/json' // Обязательно говорим, что шлем JSON

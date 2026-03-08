@@ -58,7 +58,7 @@ const savePhoto = async () => {
         formData.append('price', price.value);
 
         try {
-            const response = await fetch('http://127.0.0.1:8000/upload_photo', {
+            const response = await fetch('/api/upload_photo', {
                 method: 'POST',
                 body: formData
             });
