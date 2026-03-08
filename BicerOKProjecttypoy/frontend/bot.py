@@ -58,8 +58,9 @@ def callback_worker(call):
     elif call.data == 'variants':
         df = pd.read_csv('products.csv')
         datas = df.values
-        if datas == [] or datas == [[]]:
+        if not df.empty():
             bot.send_message(call.message.chat.id, '❗Пока нет доступных товаров')
+            print('AA')
         
         for i in datas:
             print(datas)
