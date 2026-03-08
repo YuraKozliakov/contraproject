@@ -1,0 +1,4 @@
+fastapi
+py-telegram-bot-api
+uvicorn
+pandas
