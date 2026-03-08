@@ -47,6 +47,8 @@ const buy = () => {
 // Вызываем функцию, когда страница "собралась"
 onMounted(loadProducts)
 
+
+
 </script>
 
 <style scoped>
