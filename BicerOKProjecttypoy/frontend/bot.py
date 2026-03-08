@@ -125,7 +125,7 @@ def save_photo(message):
         downloaded_file = bot.download_file(file_info.file_path)
         
         # 3. Формируем путь и имя файла (используем file_id, чтобы имена не повторялись)
-        save_path = f'/home/superrp/projects/BicerOK/BicerOKPtojecttypoy/frontend/src/assets{message.photo[-1].file_id}.jpg'
+        save_path = f'/home/superrp/projects/BicerOK/BicerOKPtojecttypoy/frontend/src/assets/{message.photo[-1].file_id}.jpg'
         
         # 4. Сохраняем файл на диск
         with open(save_path, 'wb') as new_file:
