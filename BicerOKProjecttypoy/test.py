@@ -1,4 +1,4 @@
 import pandas as pd
-df = pd.read_csv('products.csv')
+df = pd.read_csv('frontend/products.csv')
 
-print(df.values)
+print(df.empty)
