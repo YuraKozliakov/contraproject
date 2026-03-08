@@ -8,6 +8,8 @@ token = '8500312032:AAGqmFHYQ1UJBQQCfXtPKmIE8eQfk2huEZA'
 bot = telebot.TeleBot(token)
 
 status = ''
+
+new_product = {}
 def get_next_id():
     file_path = 'products.csv'
     # Проверяем физическое наличие файла и его размер
