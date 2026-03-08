@@ -88,7 +88,7 @@ async def upload_photo(
     price: str = Form(...),
     file: UploadFile = File(...) # Файл идет отдельно
 ):
-    UPLOAD_DIR = "src/assets" # Путь для статики
+    UPLOAD_DIR = "frontend/src/assets" # Путь для статики
     os.makedirs(UPLOAD_DIR, exist_ok=True)
     
     file_path = os.path.join(UPLOAD_DIR, file.filename)
