@@ -22,12 +22,20 @@ app.add_middleware(
 
 
 def get_next_id():
-    if os.path.isfile('frontend/products.csv') and os.path.getsize('frontend/products.csv') > 0:
-        df = pd.read_csv('frontend/products.csv')
-        print(df['id'].max() + 1, type(df['id'].max() + 1))
-        return df['id'].max() + 1
-
-    return 0
+    file_path = 'frontend/products.csv'
+    # Проверяем физическое наличие файла и его размер
+    if os.path.isfile(file_path) and os.path.getsize(file_path) > 0:
+        df = pd.read_csv(file_path)
+        # Проверяем, есть ли в таблице хотя бы одна строка данных
+        if not df.empty and 'id' in df.columns:
+            # Превращаем в числа, чтобы избежать ошибок с текстом
+            max_val = pd.to_numeric(df['id'], errors='coerce').max()
+            # Если после конвертации получили число — прибавляем 1
+            if pd.notna(max_val):
+                return int(max_val + 1)
+    
+    # Если файл пустой, не существует или в нем нет id — начинаем с 1
+    return 1
 class Achievement(BaseModel):
     login: str
     password: str

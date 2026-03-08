@@ -8,15 +8,21 @@ token = '8500312032:AAGqmFHYQ1UJBQQCfXtPKmIE8eQfk2huEZA'
 bot = telebot.TeleBot(token)
 
 status = ''
-new_product = {}
 def get_next_id():
-    if os.path.isfile('products.csv') and os.path.getsize('products.csv') > 0:
-        df = pd.read_csv('products.csv')
-        print(df['id'].max() + 1, type(df['id'].max() + 1))
-        return df['id'].max() + 1
-
-    return 0
-
+    file_path = 'products.csv'
+    # Проверяем физическое наличие файла и его размер
+    if os.path.isfile(file_path) and os.path.getsize(file_path) > 0:
+        df = pd.read_csv(file_path)
+        # Проверяем, есть ли в таблице хотя бы одна строка данных
+        if not df.empty and 'id' in df.columns:
+            # Превращаем в числа, чтобы избежать ошибок с текстом
+            max_val = pd.to_numeric(df['id'], errors='coerce').max()
+            # Если после конвертации получили число — прибавляем 1
+            if pd.notna(max_val):
+                return int(max_val + 1)
+    
+    # Если файл пустой, не существует или в нем нет id — начинаем с 1
+    return 1
 # В начале кода
 new_product['id'] = get_next_id()
 
